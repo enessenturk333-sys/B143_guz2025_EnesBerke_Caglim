@@ -1,0 +1,46 @@
+while True:
+    try:
+        uyku = float(input("Günlük uyku süresi (saat): "))
+        ders = float(input("Günlük ders süresi (saat): "))
+        serbest = float(input("Günlük serbest zaman (saat): "))
+
+        # Negatif kontrolü
+        if uyku < 0 or ders < 0 or serbest < 0:
+            print("Negatif süre giremezsin. Zaman makinesi icat edilmedi.")
+            continue
+
+        # Toplam süre kontrolü
+        toplam = uyku + ders + serbest
+        if toplam > 24:
+            print("Toplam süre 24 saati geçti. Bir günde fazladan saat yok.")
+            continue
+
+        break
+
+    except ValueError:
+        print("Sayı girmen gerekiyor. Harflerle zaman ölçülmüyor.")
+
+# Uyku durumu
+if uyku < 6:
+    uyku_durumu = "Yetersiz uyku"
+elif 6 <= uyku <= 8:
+    uyku_durumu = "Normal uyku"
+else:
+    uyku_durumu = "Fazla uyku"
+
+# Ders durumu
+if ders >= 6:
+    ders_durumu = "Yoğun çalışma günü"
+else:
+    ders_durumu = "Normal çalışma günü"
+
+# Genel değerlendirme
+if uyku < 6 and ders >= 6:
+    genel_durum = "Verimsiz gün"
+else:
+    genel_durum = "Dengeli gün"
+
+print("\n--- Günlük Değerlendirme ---")
+print("Uyku durumu:", uyku_durumu)
+print("Çalışma durumu:", ders_durumu)
+print("Genel değerlendirme:", genel_durum)
